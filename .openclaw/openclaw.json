@@ -1,0 +1,37 @@
+{
+  "agent": {
+    "model": "anthropic/claude-opus-4-6",
+    "workspace": "~/.openclaw/workspace"
+  },
+  "cron": [
+    {
+      "description": "Market scan every 5 min, NSE hours Mon–Fri",
+      "schedule": "*/5 9-15 * * 1-5",
+      "message": "system.run: python3 ~/groww-trading-agent/main.py --cycle",
+      "session": "main"
+    },
+    {
+      "description": "Reset daily risk counters at market open",
+      "schedule": "14 9 * * 1-5",
+      "message": "system.run: python3 -c \"import sys; sys.path.insert(0,'/Users/$(whoami)/groww-trading-agent'); from dotenv import load_dotenv; load_dotenv(); from risk.manager import RiskManager; import config; r=RiskManager(config.CAPITAL); r.reset_daily(); print('Daily counters reset')\"",
+      "session": "main"
+    },
+    {
+      "description": "Pre-close warning",
+      "schedule": "10 15 * * 1-5",
+      "message": "Market closes in 20 minutes. Check open positions.",
+      "session": "main"
+    },
+    {
+      "description": "EOD P&L summary",
+      "schedule": "40 15 * * 1-5",
+      "message": "system.run: python3 ~/groww-trading-agent/monitor/logger.py",
+      "session": "main"
+    }
+  ],
+  "channels": {
+    "whatsapp": {
+      "allowFrom": ["+91XXXXXXXXXX"]
+    }
+  }
+}

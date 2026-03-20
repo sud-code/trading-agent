@@ -1,0 +1,7 @@
+growwapi>=1.0.0
+pyotp>=2.9.0
+anthropic>=0.25.0
+pandas>=2.0.0
+pandas-ta>=0.3.14b
+schedule>=1.2.0
+python-dotenv>=1.0.0
